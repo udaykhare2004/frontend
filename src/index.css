@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #6C25FF;
+  --primary-light: #CBCBFF;
+  --primary-faded: #e3d5ff; 
+  --bg-color: #F7F8F9;
+  --text-dark: #1D2226;
+  --text-light: #ececec;
+  --border-color: #CBCBCE;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Rubik', sans-serif;
+}
+
+body {
+  background-color: #2c2c2c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Center mobile layout */
+.app-container {
+  width: 375px;
+  height: 812px;
+  background-color: var(--bg-color);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar hide */
+.app-container::-webkit-scrollbar {
+  display: none;
+}
+.app-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+}
+
+/* Headings */
+h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+p.subtitle {
+  font-size: 16px;
+  color: #8C8C8C;
+  line-height: 1.5;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+/* buttons */
+.btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:active {
+  opacity: 0.8;
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+}
+.btn-secondary {
+  background-color: var(--primary-light);
+  color: #1D2226;
+}
+
+/* Floating Input */
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+.input-group input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: transparent;
+  outline: none;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+}
+.input-group input::placeholder {
+  color: transparent;
+}
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  background-color: var(--bg-color);
+  padding: 0 5px;
+  font-size: 14px;
+  color: var(--primary);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  font-weight: 500;
+}
+.input-group input:focus, .input-group input:not(:placeholder-shown) {
+  border-color: var(--primary);
+}
+.input-group input:focus + label, .input-group input:not(:placeholder-shown) + label {
+  top: 0;
+  font-size: 12px;
+  color: var(--primary);
+}
+
+/* Radio buttons */
+.radio-group {
+  margin-top: 10px;
+}
+.radio-group label {
+  margin-right: 20px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.radio-group input[type="radio"] {
+  accent-color: var(--primary);
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+}
